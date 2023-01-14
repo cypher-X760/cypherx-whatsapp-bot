@@ -5,7 +5,6 @@ module.exports={
     name:"trap",
     alias:["trap"],
     usage:`${prefa}tarp`,
-    cool: 10,
     desc:"Gives you random hentai waifu image",
     react:"💦",
 
