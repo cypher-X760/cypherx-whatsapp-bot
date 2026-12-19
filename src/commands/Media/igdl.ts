@@ -7,6 +7,7 @@ export default defineCommand({
 	usage: '%prefix%command <instagram post/reel link>',
 	desc: 'Downloads Instagram posts and reels',
 	category: 'Media',
+	ownerOnly: true,
 	react: '✅',
 	cool: 10,
 	start: async (client, m, { args, prefix }) => {

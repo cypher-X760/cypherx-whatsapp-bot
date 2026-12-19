@@ -1,20 +1,36 @@
-import { fetchJson } from '../../lib/http.js'
+import {
+	findDictionaryWord,
+	formatEnglishDefinition,
+	formatSwahiliDefinition,
+} from '../../lib/dictionary.js'
 import { defineCommand } from '../../types.js'
-
-const clean = (s: string) => s.replace(/[[\]]/g, '')
 
 export default defineCommand({
 	name: 'define',
-	alias: ['dictionary', 'urban'],
-	desc: 'Meaning of a word (Urban Dictionary)',
-	usage: '%prefix%command <word>',
+	alias: ['dictionary'],
+	desc: 'Look up an English or Kiswahili word',
+	usage: '%prefix%command [en|sw] <word>',
 	category: 'Education',
 	react: '📖',
 	start: async (client, m, { text }) => {
-		if (!text) return m.reply('Please give me a word.')
-		const data = await fetchJson(`https://api.urbandictionary.com/v0/define?term=${encodeURIComponent(text)}`)
-		const entry = data.list?.[0]
-		if (!entry) return m.reply(`*${text}* isn't a valid word`)
-		await m.reply(`*🔠 Word:* ${text}\n*📖 Definition:* ${clean(entry.definition)}\n*💭 Example:* ${clean(entry.example)}`)
+		const match = text.match(/^(en|sw)\s+(.+)$/i)
+		const matchedLanguage = match?.[1].toLowerCase()
+		const language = matchedLanguage === 'en' || matchedLanguage === 'sw' ? matchedLanguage : undefined
+		const word = (match?.[2] ?? text).trim()
+		if (!word) return m.reply('Please give me a word. Example: .define sw amani (or .define en peace)')
+
+		try {
+			const result = await findDictionaryWord(word, language)
+			if (!result) {
+				const languageName = language === 'en' ? 'English' : language === 'sw' ? 'Kiswahili' : 'English or Kiswahili'
+				return m.reply(`I couldn't find *${word}* in the ${languageName} dictionary.`)
+			}
+			return m.reply(result.language === 'sw'
+				? formatSwahiliDefinition(result.entry)
+				: formatEnglishDefinition(result.entry, word))
+		} catch (error) {
+			console.error('[define] Dictionary lookup failed:', error)
+			return m.reply('The dictionary services are temporarily unavailable. Please try again shortly.')
+		}
 	}
 })

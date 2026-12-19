@@ -8,6 +8,7 @@ export default defineCommand({
 	usage: '%prefix%command <song name>',
 	desc: 'Finds a song on YouTube Music and sends the audio',
 	category: 'Media',
+	ownerOnly: true,
 	react: '🎵',
 	cool: 10,
 	start: async (client, m, { text }) => {

@@ -6,6 +6,7 @@ import { canonicalId, findParticipant, isAdminParticipant, isOwner } from '../co
 import { serialize } from '../core/serialize.js'
 import { sentByBot } from '../core/socket.js'
 import { levels } from '../db/levels.js'
+import { claimAwayReply, releaseAwayReply } from '../db/away.js'
 import { User } from '../db/models.js'
 import { settings } from '../db/settings.js'
 import { errorMessage, userPart } from '../lib/utils.js'
@@ -57,6 +58,24 @@ const handle = async (client: Client, m: Message, commands: CommandRegistry) => 
 	const senderIds = [m.sender, m.senderPn, m.senderLid]
 	const owner = isOwner(senderIds)
 	rememberName(m)
+
+	// Away replies apply only to incoming private messages from non-owners.
+	if (!m.isGroup && !m.fromMe) {
+		const senderId = canonicalId(m.senderPn, m.sender)
+		const away = await claimAwayReply(senderId)
+
+		if (away.enabled) {
+			if (away.shouldReply) {
+				try {
+					await m.reply(away.message)
+				} catch (error) {
+					await releaseAwayReply(senderId)
+					throw error
+				}
+			}
+			return
+		}
+	}
 
 	let metadata: GroupMetadata | undefined
 	let participants: GroupParticipant[] = []

@@ -27,5 +27,6 @@ export const startServer = () => {
 		res.send(await qrcode.toBuffer(connectionState.qr, { width: 360 }))
 	})
 
-	app.listen(config.port, () => console.log(`[server] Listening on port ${config.port}`))
+app.listen(config.port, '127.0.0.1', () => console.log(`[server] Listening locally on port ${config.port}`))
+
 }

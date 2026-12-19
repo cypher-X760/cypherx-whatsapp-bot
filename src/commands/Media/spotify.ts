@@ -9,6 +9,7 @@ export default defineCommand({
 	usage: '%prefix%command <spotify track link>',
 	desc: 'Sends a Spotify track (audio is found on YouTube Music)',
 	category: 'Media',
+	ownerOnly: true,
 	react: '🎧',
 	cool: 10,
 	start: async (client, m, { args }) => {

@@ -9,6 +9,7 @@ export default defineCommand({
 	usage: '%prefix%command <query>',
 	desc: 'Searches YouTube and sends the first video',
 	category: 'Media',
+	ownerOnly: true,
 	react: '📼',
 	cool: 15,
 	start: async (client, m, { text }) => {

@@ -3,6 +3,7 @@ import makeWASocket, {
 	Browsers,
 	DisconnectReason,
 	downloadMediaMessage,
+	fetchLatestWaWebVersion,
 	isLidUser,
 	jidNormalizedUser,
 	makeCacheableSignalKeyStore,
@@ -19,6 +20,7 @@ import pino from 'pino'
 import qrTerminal from 'qrcode-terminal'
 import { config } from '../config.js'
 import { User } from '../db/models.js'
+import { processStatusMessages } from './status-processor.js'
 import { fetchBuffer } from '../lib/http.js'
 import { userPart } from '../lib/utils.js'
 import type { Client, ClientHelpers } from '../types.js'
@@ -43,7 +45,8 @@ const msgRetryCounterCache = new TtlCache(10 * 60_000)
 const recentMessages = new TtlCache(30 * 60_000, 2_000)
 /** IDs of messages this bot sent, so it never reacts to its own output. */
 export const sentByBot = new TtlCache(10 * 60_000, 2_000)
-
+/** Recently received status IDs and authors, retained only for deletion detection. */
+const statusCache = new TtlCache(24 * 60 * 60_000, 2_000)
 const rememberMessage = (msg: WAMessage | undefined) => {
 	if (msg?.key.id && msg.message) recentMessages.set(`${msg.key.remoteJid}:${msg.key.id}`, msg.message)
 }
@@ -65,13 +68,24 @@ export const startSocket = async (options: StartOptions): Promise<Client> => {
 	const { state, saveCreds, clearState, migrated } = await useMongoAuthState(config.sessionId, options.authCollection)
 	if (migrated) console.log(chalk.green('[auth] Imported your existing session from the old version, no need to re-link.'))
 
+	const waVersionInfo = await fetchLatestWaWebVersion({
+		signal: AbortSignal.timeout(10_000)
+	})
+
+	if (!waVersionInfo.isLatest) {
+		const detail = waVersionInfo.error instanceof Error ? `: ${waVersionInfo.error.message}` : ''
+		throw new Error(`[connection] Could not fetch the current WhatsApp Web version${detail}`)
+	}
+
+	console.log(`[connection] Using WhatsApp Web version ${waVersionInfo.version.join('.')}`)
+
 	const sock = makeWASocket({
+		version: waVersionInfo.version,
 		auth: { creds: state.creds, keys: makeCacheableSignalKeyStore(state.keys, logger) },
 		logger,
 		browser: Browsers.macOS('Chrome'),
 		markOnlineOnConnect: false,
 		syncFullHistory: false,
-		shouldSyncHistoryMessage: () => false,
 		generateHighQualityLinkPreview: false,
 		msgRetryCounterCache,
 		getMessage: async (key: WAMessageKey) => recentMessages.get<proto.IMessage>(`${key.remoteJid}:${key.id}`),
@@ -136,9 +150,13 @@ export const startSocket = async (options: StartOptions): Promise<Client> => {
 		options.onParticipants(client, update)
 	})
 
-	client.ev.on('messages.upsert', ({ messages, type }) => {
+	client.ev.on('messages.upsert', async ({ messages, type }) => {
 		for (const msg of messages) rememberMessage(msg)
-		if (type === 'notify') options.onMessages(client, messages)
+
+		if (type !== 'notify') return
+
+		await processStatusMessages(client, messages)
+		options.onMessages(client, messages)
 	})
 
 	let pairingRequested = false

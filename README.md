@@ -8,7 +8,7 @@
 <a href="https://github.com/EternityBots/Nezuko/blob/main/LICENSE"><img src="https://img.shields.io/github/license/EternityBots/Nezuko?color=%231e81b0&style=for-the-badge"></a>
 </p>
 <p align="center">
-<img title="Baileys" src="https://img.shields.io/badge/Baileys-7.0.0--rc14-25D366?style=for-the-badge&logo=whatsapp&logoColor=white">
+<img title="Baileys" src="https://img.shields.io/badge/Baileys-7.1.1-25D366?style=for-the-badge&logo=whatsapp&logoColor=white">
 <img title="Bun" src="https://img.shields.io/badge/Bun-1.2+-000000?style=for-the-badge&logo=bun&logoColor=white">
 <img title="TypeScript" src="https://img.shields.io/badge/TypeScript-7-3178C6?style=for-the-badge&logo=typescript&logoColor=white">
 </p>
@@ -28,7 +28,7 @@
 
 ## ✨ What's new in v5
 
-- **Baileys 7.0.0-rc14** (latest), including WhatsApp's new **LID** user IDs. Owner checks, admin checks, bans and XP work whether WhatsApp shows a user by phone number or by LID.
+- **Baileys 7.1.1**, including WhatsApp's new **LID** user IDs. Owner checks, admin checks, bans and XP work whether WhatsApp shows a user by phone number or by LID.
 - **Runs on Bun** directly from TypeScript, with no build step. Node.js still works through `npm run build`.
 - **Rewritten in TypeScript** (TypeScript 7), fully typed with `strict` mode.
 - **YouTube via [YouTube.js](https://github.com/LuanRT/YouTube.js)** (`youtubei.js`). The old `youtube-yts` and `youtubedl-core` packages are gone. `play`, `yta`, `ytv`, `playv`, `yts`, `lyrics` and `spotify` all use it.
@@ -141,14 +141,21 @@ Default prefix is `.`. Use `.help <command>` or `.<command> --info` for details.
 | --- | --- |
 | General | `help`, `hi`, `mods`, `profile`, `rank`, `repo` |
 | Group | `delete`, `demote`, `disable`, `enable`, `group`, `groupinfo`, `ping`/`tagall`, `promote`, `remove`, `setppgc`, `support` |
-| Mods | `ban`, `broadcast`, `eval`, `join`, `leave`, `unban` |
+| Mods | `autoreact`, `autoview`, `away`, `awaymsg`, `ban`, `broadcast`, `eval`, `join`, `leave`, `statussettings`, `unban` |
 | Media | `igdl`, `lyrics`, `play`, `playv`, `spotify`, `yta`, `yts`, `ytv` |
 | Utils | `google`, `reddit`, `shorturl`, `steal`, `sticker`, `toimg`, `weather` |
-| Fun | `hitler`, `old`, `rainbow`, `reaction` (+ `pat`, `hug`, `slap`…), `rip`, `shit`, `slap`, `trash`, `trigger`, `wanted`, `wasted` |
+| Fun | `rainbow`, `rip`, `slap`, `trigger`, `wanted`, `wasted` |
 | Weeb | `anime`, `cosplay`, `couplepp`, `genshin`, `manga`, `neko`, `waifu`, `wallpaper` |
-| Education | `calc`, `define`, `element` |
+| Education | `calc`, `define`/`dictionary`, `element`, `fasihi`, `learn`, `methali`, `quote`, `stories`, `urban`, `verse` |
 
 Group features are switched on per group by admins: `.enable antilink`, `.enable events` (welcome/goodbye), `.enable nsfw` (allows NSFW subreddits in `reddit`).
+
+### Learning feed
+
+- `.define <word>` tries English then Kiswahili; use `.define en <word>` or `.define sw <word>` to select a language. English definitions use the free Dictionary API and credit Wiktionary; Swahili definitions come from Wiktionary's free REST API. Dictionary requests have an 8-second timeout. `.urban <word>` keeps the separate, user-submitted slang lookup.
+- Fetch local learning content on demand with `.verse`, `.quote`, `.methali`, or `.stories` (`.story` and `.simulizi` also work). Verses, quotes, sayings, and stories cycle without repeating until each local list is exhausted. `.fasihi` gives an oral-literature card; `.fasihi simulizi|methali|hekima` selects a section. A licensed written-literature collection is not bundled yet.
+- Learning messages are private and off by default. In a private chat, an owner can run `.learn preview`, `.learn daily on`, `.learn hourly on`, `.learn time 07:30`, or `.learn status`. Daily time uses the laptop's local clock. Daily word lookups need internet; the Bible text is bundled. Hourly Bible verses are optional, and missed delivery times are skipped rather than queued.
+- The daily digest includes a Kiswahili word, a traditional saying, a CYPhERX-original wisdom line, and a short folktale retelling. If the online word lookup is unavailable, the rest of the digest is still sent with a notice. Bible text and source attributions are listed in [`content/ATTRIBUTION.txt`](content/ATTRIBUTION.txt).
 
 ## 🧩 Adding a command
 

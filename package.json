@@ -1,5 +1,5 @@
 {
-  "name": "nezuko",
+  "name": "cypherx",
   "version": "5.0.0",
   "description": "A simple and easy-to-use WhatsApp bot based on Multi-Device Baileys, written in TypeScript. Runs on Bun or Node.js.",
   "type": "module",
@@ -7,7 +7,7 @@
   "scripts": {
     "start": "bun run src/index.ts",
     "dev": "bun --watch src/index.ts",
-    "build": "tsc -p .",
+    "build": "node scripts/clean-dist.cjs && tsc -p .",
     "start:node": "node dist/index.js",
     "typecheck": "tsc --noEmit -p .",
     "test": "bun test",
@@ -23,7 +23,7 @@
   "dependencies": {
     "@hapi/boom": "^10.0.1",
     "@napi-rs/canvas": "^0.1.100",
-    "baileys": "7.0.0-rc14",
+    "baileys": "7.1.1",
     "bgutils-js": "^4.0.3",
     "canvacord": "6.0.4",
     "cfonts": "^3.3.1",
@@ -60,5 +60,9 @@
   "author": "Eternity-Team",
   "license": "AGPL-3.0",
   "repository": "https://github.com/EternityBots/Nezuko.git",
-  "private": true
+  "private": true,
+  "allowScripts": {
+    "protobufjs@7.6.6": true,
+    "baileys@7.1.1": true
+  }
 }

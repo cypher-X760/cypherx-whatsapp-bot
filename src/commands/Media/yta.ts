@@ -8,6 +8,7 @@ export default defineCommand({
 	usage: '%prefix%command <youtube link>',
 	desc: 'Downloads the audio from a YouTube link',
 	category: 'Media',
+	ownerOnly: true,
 	react: '📀',
 	cool: 10,
 	start: async (client, m, { args }) => {

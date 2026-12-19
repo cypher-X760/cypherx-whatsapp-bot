@@ -1,0 +1,57 @@
+Kiswahili dictionary
+--------------------
+
+Swahili definitions are fetched from the English Wiktionary REST API at
+https://en.wiktionary.org/api/rest_v1/page/definition/ . Each reply credits
+Wiktionary contributors, links to its source entry, and links to the
+Creative Commons Attribution-ShareAlike 4.0 International license:
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The daily digest uses a small list of headwords and fetches the definition
+through the same API. Definitions are condensed for WhatsApp display.
+
+English dictionary
+------------------
+
+English definitions are fetched from the free Dictionary API at
+https://api.dictionaryapi.dev/ . The API responses identify the Wiktionary
+source page and license (normally CC BY-SA 3.0); each reply carries those
+attributions and notes that the definitions are condensed for display.
+
+Swahili Unlocked Literal Bible
+------------------------------
+
+The bundled `swahili-bible.json.gz` contains canonical chapter-and-verse text
+from the Swahili Unlocked Literal Bible (SWHULB).
+
+Copyright © 2019 Door43 World Missions Community. Translation contributors
+are credited on the source page. The text is made available under the Creative
+Commons Attribution-ShareAlike 4.0 International license (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Source: https://ebible.org/find/details.php?id=swhulb
+The verse text is unchanged; the bundled file only organizes the text by
+book, chapter, and verse. Images from the source archive are not included.
+
+Traditional Kiswahili sayings
+-----------------------------
+
+The bundled traditional sayings are treated as oral tradition, without a
+single author or fixed wording. Meanings and English explanations were written
+for CYPhERX and may vary by region. They are not copied from a modern proverb
+anthology.
+
+CYPhERX original wisdom
+----------------------
+
+The short wisdom lines in the daily feed were written for CYPhERX and are not
+attributed to another author.
+
+Zanzibar folktales
+------------------
+
+The oral-tale summaries are original retellings by CYPhERX, based on
+"Zanzibar Tales: Told by Natives of the East Coast of Africa" (1901), Project
+Gutenberg ebook 37472. Project Gutenberg marks that edition as public domain
+in the United States; copyright status can vary by jurisdiction.
+Source: https://www.gutenberg.org/ebooks/37472
