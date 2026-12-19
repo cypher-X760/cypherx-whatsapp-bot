@@ -1,4 +1,0 @@
-language = "bun"
-run = "bun install && bun run src/index.ts"
-entrypoint = "src/index.ts"
-hidden = [".config", "bun.lock"]

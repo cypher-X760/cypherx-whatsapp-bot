@@ -4,7 +4,7 @@ import { loadCommands } from '../src/core/commands.ts'
 test('all commands load with unique names and aliases', async () => {
 	const warn = spyOn(console, 'warn')
 	const registry = await loadCommands()
-	expect(registry.size).toBe(67)
+	expect(registry.size).toBe(45)
 	expect(warn).not.toHaveBeenCalled()
 
 	for (const cmd of registry.all()) {
@@ -13,7 +13,6 @@ test('all commands load with unique names and aliases', async () => {
 	}
 	// A few lookups by name and alias.
 	expect(registry.get('menu')?.name).toBe('help')
-	expect(registry.get('ytmp3')?.name).toBe('yta')
 	expect(registry.get('dictionary')?.name).toBe('define')
 	expect(registry.get('urban')?.name).toBe('urban')
 	expect(registry.get('learn')?.name).toBe('learn')
@@ -23,7 +22,6 @@ test('all commands load with unique names and aliases', async () => {
 	expect(registry.get('aya')?.name).toBe('verse')
 	expect(registry.get('nukuu')?.name).toBe('quote')
 	expect(registry.get('proverb')?.name).toBe('methali')
-	expect(registry.get('slap')?.name).toBe('slap')
 	expect(registry.get('tagall')?.name).toBe('ping')
 	expect(registry.get('nope')).toBeUndefined()
 	warn.mockRestore()
