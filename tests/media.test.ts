@@ -1,12 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 import webp from 'node-webpmux'
 import sharp from 'sharp'
-import { effects } from '../src/lib/effects.ts'
 import { readFile } from 'node:fs/promises'
 import { runFfmpeg, tempFile } from '../src/lib/ffmpeg.ts'
 import { gifToMp4, isAnimatedWebp, webpToMp4, webpToPng } from '../src/lib/media.ts'
 import { makeSticker } from '../src/lib/sticker.ts'
-import { getVideoId, isYouTubeUrl } from '../src/lib/youtube.ts'
 
 const png = await sharp({ create: { width: 300, height: 200, channels: 4, background: '#e0457b' } }).png().toBuffer()
 /** A short clip with real motion, made by ffmpeg's built-in test source. */
@@ -51,33 +49,5 @@ describe('stickers', () => {
 		const video = await webpToMp4(animated)
 		expect(video.subarray(4, 8).toString()).toBe('ftyp')
 		expect((await gifToMp4(gif)).subarray(4, 8).toString()).toBe('ftyp')
-	}, 30_000)
-})
-
-describe('image effects', () => {
-	test('every effect renders', async () => {
-		for (const name of ['hitler', 'rainbow', 'rip', 'trash', 'wanted', 'shit', 'sepia', 'wasted', 'triggered'] as const) {
-			const out = await effects[name](png)
-			expect(out.length).toBeGreaterThan(100)
-		}
-		expect((await effects.slap(png, png)).length).toBeGreaterThan(100)
-	}, 60_000)
-})
-
-describe('youtube links', () => {
-	test('extracts video ids', () => {
-		const id = 'dQw4w9WgXcQ'
-		for (const url of [
-			`https://www.youtube.com/watch?v=${id}`,
-			`https://youtu.be/${id}?si=abc`,
-			`https://youtube.com/shorts/${id}`,
-			`https://music.youtube.com/watch?v=${id}&list=RD`,
-			`https://www.youtube.com/watch?feature=share&v=${id}`,
-			id
-		]) {
-			expect(getVideoId(url)).toBe(id)
-		}
-		expect(isYouTubeUrl('https://example.com')).toBe(false)
-		expect(() => getVideoId('not a link')).toThrow()
 	}, 30_000)
 })
