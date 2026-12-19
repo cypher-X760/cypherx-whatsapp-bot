@@ -21,6 +21,7 @@ import qrTerminal from 'qrcode-terminal'
 import { config } from '../config.js'
 import { User } from '../db/models.js'
 import { processStatusMessages } from './status-processor.js'
+import { sentByBot } from './sent.js'
 import { fetchBuffer } from '../lib/http.js'
 import { userPart } from '../lib/utils.js'
 import type { Client, ClientHelpers } from '../types.js'
@@ -43,8 +44,6 @@ const groupCache = new TtlCache(5 * 60_000, 1_000)
 const msgRetryCounterCache = new TtlCache(10 * 60_000)
 /** Recent messages, so Baileys can re-send them when a recipient asks for a retry. */
 const recentMessages = new TtlCache(30 * 60_000, 2_000)
-/** IDs of messages this bot sent, so it never reacts to its own output. */
-export const sentByBot = new TtlCache(10 * 60_000, 2_000)
 /** Recently received status IDs and authors, retained only for deletion detection. */
 const statusCache = new TtlCache(24 * 60 * 60_000, 2_000)
 const rememberMessage = (msg: WAMessage | undefined) => {

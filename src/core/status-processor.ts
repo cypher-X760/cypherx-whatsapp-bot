@@ -4,8 +4,8 @@ import { config } from '../config.js'
 import { StatusRecord } from '../db/models.js'
 import { getStatusPreferences } from '../db/preferences.js'
 import { userPart } from '../lib/utils.js'
+import { isProcessableStatus, STATUS_JID } from './status-filter.js'
 
-const STATUS_JID = 'status@broadcast'
 const STATUS_LIFETIME_MS = 24 * 60 * 60 * 1000
 const MAX_FUTURE_SKEW_MS = 5 * 60 * 1000
 const processing = new Set<string>()
@@ -32,7 +32,8 @@ const processOneStatus = async (client: Client, msg: WAMessage): Promise<void> =
 	const statusId = key.id
 	const author = key.participant
 
-	if (key.remoteJid !== STATUS_JID || key.fromMe || !statusId || !author) return
+	if (!isProcessableStatus(msg, [client.user?.id, client.user?.lid])) return
+	if (!statusId || !author) return
 
 	const timestamp = getStatusTimestamp(msg)
 	if (!timestamp) return
