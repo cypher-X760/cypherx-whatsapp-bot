@@ -26,6 +26,8 @@ export const config = {
 	// Keep the legacy default to preserve existing MongoDB session lookup on upgrades.
 	sessionId: env('SESSION_ID') ?? 'NEZUKO',
 	port: int('PORT', 8080),
+	// Keep the web UI private by default; containers may explicitly bind their internal interface.
+	host: env('HOST') ?? '127.0.0.1',
 	logLevel: env('LOG_LEVEL') ?? 'silent',
 	// Arbitrary in-process JavaScript execution is disabled unless explicitly enabled.
 	evalEnabled: env('ENABLE_EVAL') === 'true',
