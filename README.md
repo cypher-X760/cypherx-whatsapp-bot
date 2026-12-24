@@ -155,10 +155,10 @@ docker build -t cypherx .
 For a local-only deployment, publish the container port on host loopback:
 
 ```bash
-docker run --rm --env-file .env -p 127.0.0.1:8080:8080 cypherx
+docker run --rm --env-file .env -e HOST=0.0.0.0 -p 127.0.0.1:8080:8080 cypherx
 ```
 
-The container binds internally to `0.0.0.0` and runs as an unprivileged `cypherx` user; the host-side port mapping above keeps the web interface accessible only from the host machine. Persist MongoDB separately and keep the `.env` file private.
+The explicit `-e HOST=0.0.0.0` is important because a `HOST=127.0.0.1` value in your local `.env` would otherwise override the container default. The container runs as an unprivileged `cypherx` user; the host-side port mapping above keeps the web interface accessible only from the host machine. Persist MongoDB separately and keep the `.env` file private.
 
 ## Development
 
