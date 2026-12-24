@@ -1,64 +1,76 @@
 <div align="center">
-<a href="https://www.youtube.com/watch?v=KqgyScOlvV8"><img src="https://i.ibb.co/Mfkw6xT/eternity-5.png" alt="Nezuko" border="0" /></a>
 
-# **NEZUKO : MULTI DEVICE WHATSAPP BOT WITH COOL FEATURES**
+# CYPhERX
 
-<p align="center">
-<a href="https://github.com/pratyush4932"><img title="Author" src="https://img.shields.io/badge/Author-Pratyush-red.svg?style=for-the-badge&logo=github"></a>
-<a href="https://github.com/EternityBots/Nezuko/blob/main/LICENSE"><img src="https://img.shields.io/github/license/EternityBots/Nezuko?color=%231e81b0&style=for-the-badge"></a>
-</p>
-<p align="center">
-<img title="Baileys" src="https://img.shields.io/badge/Baileys-7.1.1-25D366?style=for-the-badge&logo=whatsapp&logoColor=white">
-<img title="Bun" src="https://img.shields.io/badge/Bun-1.2+-000000?style=for-the-badge&logo=bun&logoColor=white">
-<img title="TypeScript" src="https://img.shields.io/badge/TypeScript-7-3178C6?style=for-the-badge&logo=typescript&logoColor=white">
-</p>
+**A self-hosted, multi-device WhatsApp automation bot**
+
+Built with TypeScript, Bun, Baileys and MongoDB.
+
+![Bun](https://img.shields.io/badge/Bun-1.2%2B-000000?logo=bun)
+![Node](https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript)
+![License](https://img.shields.io/badge/License-AGPL--3.0-blue)
+
 </div>
 
 ---
 
-## 📚 Information
+## About
 
-> A simple and easy-to-use WhatsApp bot with cool features, based on Multi-Device [Baileys](https://github.com/WhiskeySockets/Baileys) and written in **TypeScript**. Runs on **Bun** (recommended) or **Node.js 20+**.
+CYPhERX is a self-hosted WhatsApp bot built on the unofficial WhatsApp Web protocol implementation [Baileys](https://github.com/WhiskeySockets/Baileys). It provides command-based utilities, group administration helpers, media tools, and optional learning/status features.
 
-## 💖 NEZUKO
+The project is designed to run locally on your own computer. The code can also be adapted for another host, but network exposure and operational security remain the operator's responsibility.
 
-> This is an open source project by TEAM ETERNITY. If you fork it and change code, don't claim it as yours: give credit to the original developers. If you have any questions, join our support group to report your issues.
+> **This is not an official WhatsApp product and is not affiliated with WhatsApp or Meta.**
 
-[![WhatsApp Group](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://chat.whatsapp.com/JCCZPbPUbM1536n62zSFZi)
+## Features
 
-## ✨ What's new in v5
+- Multi-device WhatsApp linking using QR or an optional pairing code.
+- MongoDB-backed WhatsApp authentication state and bot data.
+- Owner-only moderation and administration commands.
+- Group utilities, anti-link controls, welcome/goodbye events and XP.
+- Media and sticker utilities, including FFmpeg-based processing.
+- Optional status automation (disabled by default for new installations).
+- Optional private learning feed.
+- Bun-first TypeScript runtime, with a Node.js build path.
+- Local web status and QR endpoints.
 
-- **Baileys 7.1.1**, including WhatsApp's new **LID** user IDs. Owner checks, admin checks, bans and XP work whether WhatsApp shows a user by phone number or by LID.
-- **Runs on Bun** directly from TypeScript, with no build step. Node.js still works through `npm run build`.
-- **Rewritten in TypeScript** (TypeScript 7), fully typed with `strict` mode.
-- **YouTube via [YouTube.js](https://github.com/LuanRT/YouTube.js)** (`youtubei.js`). The old `youtube-yts` and `youtubedl-core` packages are gone. `play`, `yta`, `ytv`, `playv`, `yts`, `lyrics` and `spotify` all use it.
-- **Safer session storage.** The WhatsApp session is saved key-by-key in MongoDB with all the key types Baileys 7 needs. **Old sessions are imported automatically**, so you don't have to re-scan after upgrading.
-- **Pairing code login** as an alternative to the QR code.
-- **Fewer, lighter dependencies.** quick.db/SQLite, discord-xp, fluent-ffmpeg, jimp, cheerio and several scrapers were replaced with small built-in code. Existing XP is kept: same collection, same formula.
-- **Fixes:** broadcast now sends plain text messages too, anti-link no longer tries to kick when the bot isn't admin, cooldowns are per command, and the default "MODS" fallback (which gave strangers owner access) was removed.
+The available commands are loaded from `src/commands/`. Use `.help` in WhatsApp to see the commands available in your current version.
 
-## 🧰 Requirements
+## Requirements
 
-- [Bun](https://bun.sh) **1.2+** (or Node.js **20+**)
-- [ffmpeg](https://ffmpeg.org) (stickers, GIFs and YouTube videos)
-- A [MongoDB](https://www.mongodb.com/atlas) database (a free Atlas cluster is enough)
-- *Optional:* [yt-dlp](https://github.com/yt-dlp/yt-dlp), used as a fallback when YouTube blocks the built-in downloader (included in the Docker image)
+- [Bun](https://bun.sh/) 1.2 or newer (recommended), or Node.js 20 or newer for the compiled runtime.
+- [MongoDB](https://www.mongodb.com/) connection string. A local MongoDB server or hosted instance can be used.
+- [FFmpeg](https://ffmpeg.org/) for media operations that require it.
+- A WhatsApp account/device to link.
 
-## 🚀 Installation
+Some optional commands require internet access or third-party API keys. The bot does not require a hosted CYPhERX service.
+
+## Local installation (Ubuntu/Linux)
 
 ```bash
-git clone https://github.com/EternityBots/Nezuko
-cd Nezuko
+git clone https://github.com/cypher-X760/cypherx-whatsapp-bot.git
+cd cypherx-whatsapp-bot
 bun install
-cp .env.example .env   # then fill in MONGODB and MODS
+cp .env.example .env
+```
+
+Edit `.env` and set at least:
+
+- `MONGODB`: your MongoDB connection URI.
+- `MODS`: owner phone numbers, including country code, digits only and comma-separated.
+
+Start the bot:
+
+```bash
 bun start
 ```
 
-A QR code appears in the terminal. In WhatsApp, open **Settings → Linked devices → Link a device** and scan it. It is also served at `http://localhost:8080/qr?session=<SESSION_ID>`.
+The first link QR is printed in the terminal. Open WhatsApp → **Linked devices** → **Link a device** and scan it. The local web endpoint is available at `http://127.0.0.1:8080/qr?session=<SESSION_ID>` while the bot is waiting to link.
 
-**Prefer a pairing code?** Set `PAIRING_NUMBER` to the bot's number (digits only, with country code). The bot prints an 8-digit code; enter it under **Linked devices → Link with phone number instead**.
+To use an 8-digit pairing code instead, set `PAIRING_NUMBER` to the WhatsApp number being linked (digits only, with country code) before starting.
 
-### Running with Node.js instead of Bun
+### Node.js runtime
 
 ```bash
 npm install
@@ -66,173 +78,107 @@ npm run build
 npm run start:node
 ```
 
-### Useful scripts
+### Useful commands
 
-| Command | What it does |
+| Command | Purpose |
 | --- | --- |
 | `bun start` | Start the bot |
-| `bun run dev` | Start with auto-restart on file changes |
-| `bun run typecheck` | Type-check the project |
-| `bun test` | Run the tests |
-| `bun run reset-session` | Delete the saved WhatsApp session so you can link again |
-| `bun run yt-check <link>` | Test which YouTube clients can download from your machine |
-| `npm run build` / `npm run start:node` | Compile to `dist/` and run on Node.js |
+| `bun run dev` | Restart on source changes |
+| `bun run typecheck` | Type-check TypeScript |
+| `bun test` | Run tests |
+| `bun run reset-session` | Clear saved WhatsApp session (requires relinking) |
+| `npm run build` | Compile for Node.js |
+| `npm run start:node` | Run compiled application |
 
-## ⚙️ Configuration
+## Configuration
 
-All settings are environment variables (see [`.env.example`](.env.example)).
+Copy `.env.example` to `.env`. Never commit real credentials.
 
 | Variable | Required | Description |
 | --- | --- | --- |
-| `MONGODB` | ✅ | MongoDB connection string |
-| `MODS` | ✅ | Owner numbers with country code, comma separated (e.g. `919876543210,447700900123`) |
-| `PREFIX` | | Command prefix (default `.`) |
-| `SESSION_ID` | | Session name (default `NEZUKO`), also the password for the `/qr` page |
-| `PAIRING_NUMBER` | | Link with a pairing code instead of a QR code |
-| `PORT` | | Web server port (default `8080`) |
-| `GOOGLE_API`, `GOOGLE_CX` | | Google Custom Search for `google` |
-| `WEATHER_API` | | [weatherapi.com](https://www.weatherapi.com) key for `weather` |
-| `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` | | Full track details for `spotify` (works without them, with fewer details) |
-| `YT_COOKIE`, `YT_PO_TOKEN` | | Only if YouTube starts blocking downloads from your server (use a throwaway account) |
-| `YT_AUTO_PO_TOKEN` | | Generate YouTube PO tokens automatically (default `true`; off when `YT_COOKIE` or `YT_PO_TOKEN` is set) |
-| `YT_DOWNLOADER` | | `auto` (default: yt-dlp if installed, then YouTube.js), `youtubei`, or `yt-dlp` |
-| `YTDLP_PATH` | | Path to yt-dlp if it isn't on your PATH |
-| `YTDLP_ARGS` | | Extra yt-dlp options, e.g. `--cookies-from-browser firefox` when YouTube asks it to sign in |
-| `YT_CLIENTS` | | YouTube clients to try, e.g. `ANDROID_VR,WEB_EMBEDDED,TV` (see `bun run yt-check`) |
-| `MAX_AUDIO_MINUTES`, `MAX_VIDEO_MINUTES`, `MAX_VIDEO_HEIGHT` | | Download limits (defaults `20`, `10`, `720`) |
-| `LOG_LEVEL` | | Baileys log level (default `silent`) |
+| `MONGODB` | Yes | MongoDB connection URI |
+| `MODS` | Yes | Comma-separated owner phone numbers with country codes |
+| `PREFIX` | No | Command prefix; defaults to `.` |
+| `SESSION_ID` | No | MongoDB session namespace; keep unchanged when upgrading an existing installation |
+| `PAIRING_NUMBER` | No | Number to link using an 8-digit pairing code |
+| `PORT` | No | Local web server port; defaults to `8080` |
+| `GOOGLE_API`, `GOOGLE_CX` | No | Google Custom Search credentials for the Google command |
+| `WEATHER_API` | No | WeatherAPI key for the weather command |
+| `LOG_LEVEL` | No | Baileys log verbosity; defaults to `silent` |
+| `ENABLE_EVAL` | No | Set to `true` only to explicitly enable unrestricted in-process JavaScript execution |
 
-`MAL_USERNAME` / `MAL_PASSWORD` are no longer needed: `anime` and `manga` use the public [Jikan](https://jikan.moe) API.
+### Security notes
 
-## 🎬 If YouTube downloads fail
+- The web server binds to loopback (`127.0.0.1`) by default. Do not expose the QR endpoint to the public internet.
+- `SESSION_ID` is a legacy session identifier and should not be treated as a strong secret. Keep the web endpoint local.
+- The `.eval` command is disabled unless `ENABLE_EVAL=true`. Enabling it allows arbitrary JavaScript to execute inside the bot process with the bot's operating-system permissions and access to its environment, files and database. Leave it disabled.
+- Protect `.env`, MongoDB credentials and WhatsApp session data. Do not share logs or database backups without checking for personal data and credentials.
+- Run only one active bot instance per `SESSION_ID`. Multiple instances can replace each other's WhatsApp connection.
 
-YouTube now wants a **PO token** (proof that requests come from a real player) for most downloads. The bot generates one automatically with BotGuard via [bgutils-js](https://github.com/LuanRT/BgUtils), so normally nothing needs configuring.
+## WhatsApp account safety
 
-Run `bun run yt-check <youtube link>` on the machine where the bot runs. It shows whether the PO token was generated and does a full test download with every YouTube client.
+**Your WhatsApp account can be restricted or banned. There is no setting or configuration that makes an unofficial client ban-proof.**
 
-- **Some client shows ✓:** put the working ones in `.env` as `YT_CLIENTS=...` if the script suggests it.
-- **TV says sign in / login required:** set `YT_COOKIE` with cookies from a throwaway account (log in to YouTube in an incognito window, copy the `Cookie` header from any youtube.com request in DevTools > Network, then close the window).
-- **YouTube.js is blocked on your network:** install yt-dlp and the bot falls back to it automatically. On Linux:
-  ```bash
-  sudo curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux -o /usr/local/bin/yt-dlp
-  sudo chmod a+rx /usr/local/bin/yt-dlp
-  ```
-  (Windows/macOS builds are on the [releases page](https://github.com/yt-dlp/yt-dlp/releases/latest).) If `yt-check` shows only yt-dlp works, set `YT_DOWNLOADER=yt-dlp` to skip the failing attempts. Update it now and then with `yt-dlp -U`. Its progress is printed in the bot's console as `[yt-dlp] ...` lines.
-- **yt-dlp says "Sign in to confirm you're not a bot":** your IP is flagged. Let yt-dlp use cookies from a browser on the same machine: `YTDLP_ARGS=--cookies-from-browser firefox` (or `chrome`, `"chrome:Profile 2"` for a specific profile). Use a browser profile logged into a throwaway account, not your main one.
-- **Everything fails:** run `bun update youtubei.js` (YouTube changes often and fixes ship quickly), or try a different network. Cloud server IPs are often blocked.
-- `web` always shows "SABR only"; that's expected, YouTube no longer gives it direct download links.
+To reduce avoidable risk:
 
-## ☁️ Deploy
+- Use the bot only for legitimate, consent-based interactions.
+- Do not spam, bulk-message strangers, scrape contacts, or add people to groups without permission.
+- Avoid repeated unsolicited outreach and automated engagement that recipients did not request.
+- Keep automated status actions disabled unless you have a clear reason to enable them.
+- Stop automation if WhatsApp displays warnings, temporary restrictions or unusual account behaviour.
+- Consider using a separate number that you can afford to lose; do not use a critical personal or business number for experiments.
 
-The included `Dockerfile` (Bun + ffmpeg) works on any container host.
+The operator is responsible for compliance with WhatsApp's terms and applicable laws.
 
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/new/template/xhqo2N?referralCode=QaaU0X)
-[![Deploy to Koyeb](https://www.koyeb.com/static/images/deploy/button.svg)](https://app.koyeb.com/deploy?type=git&repository=github.com/EternityBots/Nezuko&branch=main&builder=dockerfile&name=nezuko&env[PORT]=8000&env[PREFIX]=.&env[SESSION_ID]=NEZUKO&env[MONGODB]&env[MODS])
-[![Run on Repl.it](https://replit.com/badge/github/EternityBots/Nezuko)](https://replit.com/new/github/EternityBots/Nezuko)
-[![Deploy to Heroku](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/EternityBots/Nezuko)
+## Data, privacy and operations
 
-Run **one** instance per session. Two copies using the same `SESSION_ID` keep kicking each other off (WhatsApp error 440).
+The bot stores WhatsApp authentication state and application data in MongoDB. This may include message-related metadata, user identifiers, group settings, preferences and learning-feed state depending on enabled features.
 
-## 📜 Commands
+- Secure MongoDB with authentication and network restrictions.
+- Back up the database before upgrades or session resets.
+- Keep backups private; they may contain credentials or personal information.
+- Use `bun run reset-session` only when you intend to unlink and relink the WhatsApp account.
+- Review the source code and configuration before running the bot on a machine or account you care about.
 
-Default prefix is `.`. Use `.help <command>` or `.<command> --info` for details.
+## Development
 
-| Category | Commands |
-| --- | --- |
-| General | `help`, `hi`, `mods`, `profile`, `rank`, `repo` |
-| Group | `delete`, `demote`, `disable`, `enable`, `group`, `groupinfo`, `ping`/`tagall`, `promote`, `remove`, `setppgc`, `support` |
-| Mods | `autoreact`, `autoview`, `away`, `awaymsg`, `ban`, `broadcast`, `eval`, `join`, `leave`, `statussettings`, `unban` |
-| Media | `igdl`, `lyrics`, `play`, `playv`, `spotify`, `yta`, `yts`, `ytv` |
-| Utils | `google`, `reddit`, `shorturl`, `steal`, `sticker`, `toimg`, `weather` |
-| Fun | `rainbow`, `rip`, `slap`, `trigger`, `wanted`, `wasted` |
-| Weeb | `anime`, `cosplay`, `couplepp`, `genshin`, `manga`, `neko`, `waifu`, `wallpaper` |
-| Education | `calc`, `define`/`dictionary`, `element`, `fasihi`, `learn`, `methali`, `quote`, `stories`, `urban`, `verse` |
-
-Group features are switched on per group by admins: `.enable antilink`, `.enable events` (welcome/goodbye), `.enable nsfw` (allows NSFW subreddits in `reddit`).
-
-### Learning feed
-
-- `.define <word>` tries English then Kiswahili; use `.define en <word>` or `.define sw <word>` to select a language. English definitions use the free Dictionary API and credit Wiktionary; Swahili definitions come from Wiktionary's free REST API. Dictionary requests have an 8-second timeout. `.urban <word>` keeps the separate, user-submitted slang lookup.
-- Fetch local learning content on demand with `.verse`, `.quote`, `.methali`, or `.stories` (`.story` and `.simulizi` also work). Verses, quotes, sayings, and stories cycle without repeating until each local list is exhausted. `.fasihi` gives an oral-literature card; `.fasihi simulizi|methali|hekima` selects a section. A licensed written-literature collection is not bundled yet.
-- Learning messages are private and off by default. In a private chat, an owner can run `.learn preview`, `.learn daily on`, `.learn hourly on`, `.learn time 07:30`, or `.learn status`. Daily time uses the laptop's local clock. Daily word lookups need internet; the Bible text is bundled. Hourly Bible verses are optional, and missed delivery times are skipped rather than queued.
-- The daily digest includes a Kiswahili word, a traditional saying, a CYPhERX-original wisdom line, and a short folktale retelling. If the online word lookup is unavailable, the rest of the digest is still sent with a notice. Bible text and source attributions are listed in [`content/ATTRIBUTION.txt`](content/ATTRIBUTION.txt).
-
-## 🧩 Adding a command
-
-Create a file in `src/commands/<Category>/`. It is picked up automatically on start:
-
-```ts
-import { defineCommand } from '../../types.js'
-
-export default defineCommand({
-	name: 'echo',
-	alias: ['say'],
-	desc: 'Repeats your text',
-	usage: '%prefix%command <text>',
-	category: 'Utils',
-	cool: 3, // seconds
-	// ownerOnly, groupOnly, adminOnly, botAdmin are checked for you
-	start: async (client, m, { text }) => {
-		if (!text) return m.reply('Say something!')
-		await m.reply(text)
-	}
-})
+```bash
+bun install
+bun run typecheck
+bun test
+bun start
 ```
 
-`m.sender` may be a LID (`123@lid`). Use `m.senderPn` when you need the phone number, and store per-user data with `canonicalId(m.senderPn, m.sender)` from `src/core/identity.ts`.
+The project uses Bun's test runner. Please run type-checking and tests after changing command handlers, socket lifecycle, persistence or configuration.
 
-## 📁 Project structure
+## Project structure
 
 ```
 src/
-  index.ts           entry point
-  config.ts          environment settings
-  core/              socket + reconnect logic, MongoDB auth state, message serializer, command loader
-  handlers/          message handling (permissions, cooldowns, XP, anti-link), welcome/goodbye
-  commands/          one file per command, grouped by category
-  lib/               youtube (youtubei.js), stickers, ffmpeg, image effects, HTTP helpers
-  db/                MongoDB models, settings, XP levels
-tests/               bun test suites
+  config.ts       Environment configuration
+  core/           WhatsApp socket, auth state, identity and status processing
+  handlers/       Incoming message and group event handling
+  commands/       Command modules by category
+  db/             MongoDB models and preferences
+  lib/             HTTP, media, sticker and utility helpers
+  server.ts       Local status and QR web server
+  index.ts        Application entry point
+tests/            Automated tests
+content/          Bundled learning content and attribution
 ```
 
-## ⚠️ Disclaimer
+## Licensing and attribution
 
-This bot uses an unofficial WhatsApp Web client. Using it can get your number **banned or restricted** by WhatsApp. Don't spam, don't add people who didn't ask, and prefer a secondary number. If WhatsApp temporarily blocks you from messaging new contacts, stop outreach until the block ends. The project is not affiliated with WhatsApp, Meta, YouTube or Google.
+CYPhERX is distributed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**. See the repository's [LICENSE](LICENSE) file for the complete licence text.
 
-## 💡 License
+This repository is derived from the Nezuko project by its original authors and contributors. CYPhERX branding and maintenance do not transfer ownership of upstream contributions. Original notices, copyright statements and third-party asset licences must remain intact. See [content/ATTRIBUTION.txt](content/ATTRIBUTION.txt) for bundled content attributions.
 
-Nezuko is free and open-source software licensed under the [GNU Affero General Public License v3.0](https://github.com/EternityBots/Nezuko/blob/main/LICENSE).
+## Contributing and security
 
-## HELP
+Before opening a pull request, run the type-check and test commands above. Do not submit credentials, WhatsApp session data, private chat content or personal phone numbers.
 
-> Please give this repo a ⭐ if you liked it.
+For security-sensitive reports, contact the repository maintainer privately rather than publishing working exploit details in a public issue.
 
-# ✨ Creator ✨
+---
 
-<a href="https://github.com/pratyush4932"><img src="https://github.com/pratyush4932.png?size=100" width="100" height="100"></a>
-
-[Pratyush](https://github.com/pratyush4932)
-| Creator |
-
-# Modifiers
-
-| <a href="https://github.com/Eximinati"><img src="https://github.com/Eximinati.png?size=100" width="100" height="100"></a> | [![Ray_Senpai](https://github.com/RaySenpai69.png?size=100)](https://github.com/RaySenpai69) |
-| ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| [Aku](https://github.com/Eximinati)                                                                                       | [Ray_Senpai](https://github.com/RaySenpai69)                                                 |
-| Modifier                                                                                                                  | Modifier                                                                                     |
-
-# Contributor 🤝🏻
-
-| <a href="https://github.com/Toshi-san001"><img src="https://github.com/Toshi-san001.png?size=100" width="100" height="100"></a> | [![Arin](https://github.com/Arin1601.png?size=100)](https://github.com/Arin1601)               |
-| ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| [Toshi_Sama](https://github.com/Toshi-san001)                                                                                   | [Arin](https://github.com/Arin1601)                                                            |
-| Useless Worker                                                                                                                  | Contributor                                                                                    |
-| <a href="https://github.com/Debanjan-San"><img src="https://github.com/Debanjan-San.png?size=100" width="100" height="100"></a> | [![Alι_Aryαɴ](https://github.com/AliAryanTech.png?size=100)](https://github.com/AliAryanTech)  |
-| [Debanjan-San](https://github.com/Debanjan-San)                                                                                 | [Alι_Aryαɴ](https://github.com/AliAryanTech)                                                   |
-| Contributor                                                                                                                     | Contributor                                                                                    |
-| <a href="https://github.com/FantoX001"><img src="https://github.com/FantoX001.png?size=100" width="100" height="100"></a>       | [![Well/300>](https://github.com/well300.png?size=100)](https://github.com/well300)            |
-| [Fantox](https://github.com/FanotX001)                                                                                          | [Well300>](https://github.com/well300)                                                         |
-| Contributor                                                                                                                     | Contributor                                                                                    |
-| <a href="https://github.com/Chey-san"><img src="https://github.com/Chey-san.png?size=100" width="100" height="100"></a>         | [![SaruMan_sama](https://github.com/SarumanSama.png?size=100)](https://github.com/SarumanSama) |
-| [Chey_San](https://github.com/Chey-san)                                                                                         | [SaruMan](https://github.com/SarumanSama)                                                      |
-| Contributor                                                                                                                     | Contributor                                                                                    |
+**CYPhERX — self-hosted, operator-controlled, privacy-conscious by design.**
