@@ -1,7 +1,7 @@
 {
   "name": "cypherx",
   "version": "5.0.0",
-  "description": "A simple and easy-to-use WhatsApp bot based on Multi-Device Baileys, written in TypeScript. Runs on Bun or Node.js.",
+  "description": "Self-hosted multi-device WhatsApp automation bot built with TypeScript and Baileys.",
   "type": "module",
   "main": "dist/index.js",
   "scripts": {
@@ -51,7 +51,7 @@
   ],
   "author": "Eternity-Team",
   "license": "AGPL-3.0",
-  "repository": "https://github.com/EternityBots/Nezuko.git",
+  "repository": "https://github.com/cypher-X760/cypherx-whatsapp-bot.git",
   "private": true,
   "allowScripts": {
     "protobufjs@7.6.6": true,
