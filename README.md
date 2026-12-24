@@ -99,7 +99,7 @@ Copy `.env.example` to `.env`. Never commit real credentials.
 | `MONGODB` | Yes | MongoDB connection URI |
 | `MODS` | Yes | Comma-separated owner phone numbers with country codes |
 | `PREFIX` | No | Command prefix; defaults to `.` |
-| `SESSION_ID` | No | MongoDB session namespace; keep unchanged when upgrading an existing installation |
+| `SESSION_ID` | No | MongoDB session namespace; defaults to `CYPHERX` for new installs. Keep your existing value when upgrading. |
 | `PAIRING_NUMBER` | No | Number to link using an 8-digit pairing code |
 | `PORT` | No | Local web server port; defaults to `8080` |
 | `HOST` | No | Web bind address; defaults to `127.0.0.1`. Only change deliberately. |

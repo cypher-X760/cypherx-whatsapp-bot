@@ -17,7 +17,7 @@ export default defineCommand({
 	start: async (client, m) => {
 		if (!config.owners.length) return m.reply('No mods are configured for this bot.')
 		const jids = config.owners.map(n => `${n}@s.whatsapp.net`)
-		let caption = '*🎉 Nᴇᴢᴜᴋᴏ Mᴏᴅs 🎉*\n'
+		let caption = '*🎉 CYPhERX Mods 🎉*\n'
 		for (const jid of jids) {
 			caption += `\n*👑 Name:* ${await client.getName(jid)}\n*🎖️ Tag:* @${jid.split('@')[0]}\n`
 		}

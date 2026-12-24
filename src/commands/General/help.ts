@@ -32,14 +32,14 @@ export default defineCommand({
 			if (cmd.cool) info.push(`*⏱️ Cooldown :* ${cmd.cool}s`)
 			if (cmd.desc) info.push(`*🧾 Description :* ${cmd.desc}`)
 			if (cmd.usage) info.push(`*💡 Example :* ${cmd.usage.replace(/%prefix/gi, prefix).replace(/%command/gi, cmd.name)}`)
-			return m.reply(`*ℹ️ Command Info*\n\n${info.join('\n')}\n\n*©Eternity-Team*`)
+			return m.reply(`*ℹ️ Command Info*\n\n${info.join('\n')}\n\n*© CYPhERX*`)
 		}
 
 		let text = `*Habari!* ${m.pushName || 'there'}, I am *CYPhERX*.\n\n🧧 *Prefix :* [ ${prefix} ]\n\n📝 Here are the *Commands* :\n\n`
 		for (const [category, list] of commands.byCategory()) {
 			text += `*${category.toUpperCase()} ${EMOJI[category] ?? '✨'} :-*\n\`\`\`${list.map(c => c.name).join(', ')}\`\`\`\n\n`
 		}
-		text += `📗 Type *${prefix}help* <command> or <command> --info\n\n*©Eternity-Team*`
+		text += `📗 Type *${prefix}help* <command> or <command> --info\n\n*© CYPhERX*`
 		try {
 			const image = await readFile(BANNER_PATH)
 			await m.reply({ image, caption: text })
