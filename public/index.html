@@ -1,45 +1,27 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ETERNITY</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="icon" href="favicon.ico" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap"
-      rel="stylesheet"
-    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101827" />
+    <meta name="description" content="CYPhERX local WhatsApp bot connection panel." />
+    <title>CYPhERX · Local connection</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" href="/favicon.ico" />
   </head>
-
   <body>
-    <div id="bgimg"></div>
-    <header><span>ETER</span></header>
-    <main>
-      <div id="body">
-        <div id="bodyflex">
-          <div id="wlcm">
-            <div id="t1">Welcome,</div>
-            <div id="t2">Please verify yourself.</div>
-          </div>
-          <div>
-            <div id="formflex">
-              <form action="/qr" method="get" target="_blank">
-                <input
-                  type="text"
-                  placeholder="Enter your SESSION ID"
-                  id="session"
-                  name="session"
-                />
-                <button>Submit</button>
-              </form>
-            </div>
-          </div>
-        </div>
-      </div>
+    <main class="panel">
+      <img class="brand" src="/cypherx-banner.png" alt="CYPhERX" />
+      <p class="eyebrow">LOCAL CONNECTION PANEL</p>
+      <h1>Link your device</h1>
+      <p class="intro">Enter the configured session identifier to request the current QR code or pairing status.</p>
+      <form action="/qr" method="get" target="_blank">
+        <label for="session">Session identifier</label>
+        <input id="session" type="password" name="session" autocomplete="off" required placeholder="Enter SESSION_ID" />
+        <button type="submit">Open linking code</button>
+      </form>
+      <p class="notice">Keep this panel on your own machine. Do not share the session identifier or expose this endpoint to the public internet.</p>
+      <footer>CYPhERX · SELF-HOSTED · OPERATOR CONTROLLED</footer>
     </main>
   </body>
 </html>
