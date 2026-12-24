@@ -17,6 +17,7 @@ import makeWASocket, {
 } from 'baileys'
 import chalk from 'chalk'
 import pino from 'pino'
+import sharp from 'sharp'
 import qrTerminal from 'qrcode-terminal'
 import { config } from '../config.js'
 import { User } from '../db/models.js'
@@ -30,7 +31,16 @@ import { TtlCache } from './cache.js'
 
 const logger = pino({ level: config.logLevel })
 
-export const DEFAULT_AVATAR = 'https://i.pinimg.com/564x/84/09/12/840912dd744e6662ab211b8070b5d84c.jpg'
+// Neutral, locally generated fallback. Avoids a third-party Pinterest request and legacy anime artwork.
+const DEFAULT_AVATAR = sharp(Buffer.from(
+	'<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">' +
+	'<rect width="512" height="512" rx="64" fill="#101827"/>' +
+	'<circle cx="256" cy="256" r="174" fill="none" stroke="#263B5B" stroke-width="12"/>' +
+	'<path d="M340 166a126 126 0 1 0 0 180" fill="none" stroke="#398BFF" stroke-width="26" stroke-linecap="round"/>' +
+	'<path d="M340 166h-58m58 0v58" fill="none" stroke="#E6EDF7" stroke-width="18" stroke-linecap="round"/>' +
+	'<text x="256" y="292" text-anchor="middle" font-family="sans-serif" font-size="112" font-weight="700" fill="#E6EDF7">C</text>' +
+	'</svg>'
+)).png().toBuffer()
 
 /** Shared status for the web QR page. */
 export const connectionState = {
@@ -134,7 +144,8 @@ const createSocket = async (options: StartOptions): Promise<Client> => {
 
 		getAvatar: async jid => {
 			const url = await sock.profilePictureUrl(jid, 'image').catch(() => undefined)
-			return fetchBuffer(url ?? DEFAULT_AVATAR).catch(() => fetchBuffer(DEFAULT_AVATAR))
+			if (!url) return DEFAULT_AVATAR
+			return fetchBuffer(url).catch(() => DEFAULT_AVATAR)
 		}
 	}
 	const client = Object.assign(sock, helpers) as Client
