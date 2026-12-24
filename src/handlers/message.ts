@@ -12,7 +12,6 @@ import { settings } from '../db/settings.js'
 import { errorMessage, userPart } from '../lib/utils.js'
 import type { Client, CommandContext, Message } from '../types.js'
 
-const INVALID_COMMAND_IMAGE = 'https://i.ibb.co/c33ZHCx/wallpaperflare-com-wallpaper.jpg'
 const INVITE_LINK = /(chat\.whatsapp\.com\/|api\.whatsapp\.com\/|wa\.me\/[^\s]*\?text)/i
 
 /** sender -> command name -> last use */
