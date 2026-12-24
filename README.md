@@ -102,6 +102,7 @@ Copy `.env.example` to `.env`. Never commit real credentials.
 | `SESSION_ID` | No | MongoDB session namespace; keep unchanged when upgrading an existing installation |
 | `PAIRING_NUMBER` | No | Number to link using an 8-digit pairing code |
 | `PORT` | No | Local web server port; defaults to `8080` |
+| `HOST` | No | Web bind address; defaults to `127.0.0.1`. Only change deliberately. |
 | `GOOGLE_API`, `GOOGLE_CX` | No | Google Custom Search credentials for the Google command |
 | `WEATHER_API` | No | WeatherAPI key for the weather command |
 | `LOG_LEVEL` | No | Baileys log verbosity; defaults to `silent` |
@@ -109,7 +110,7 @@ Copy `.env.example` to `.env`. Never commit real credentials.
 
 ### Security notes
 
-- The web server binds to loopback (`127.0.0.1`) by default. Do not expose the QR endpoint to the public internet.
+- The web server binds to loopback (`127.0.0.1`) by default. Do not expose the QR endpoint to the public internet. Changing `HOST` to `0.0.0.0` makes it reachable on network interfaces; only do this behind a properly secured private network or reverse proxy.
 - `SESSION_ID` is a legacy session identifier and should not be treated as a strong secret. Keep the web endpoint local.
 - The `.eval` command is disabled unless `ENABLE_EVAL=true`. Enabling it allows arbitrary JavaScript to execute inside the bot process with the bot's operating-system permissions and access to its environment, files and database. Leave it disabled.
 - Protect `.env`, MongoDB credentials and WhatsApp session data. Do not share logs or database backups without checking for personal data and credentials.
@@ -140,7 +141,7 @@ The bot stores WhatsApp authentication state and application data in MongoDB. Th
 - Use `bun run reset-session` only when you intend to unlink and relink the WhatsApp account.
 - Review the source code and configuration before running the bot on a machine or account you care about.
 
-## Development
+## Docker (optional)\n\nBuild the image with `docker build -t cypherx .`. For a local-only deployment, publish the container port on host loopback:\n\n```bash\ndocker run --rm --env-file .env -p 127.0.0.1:8080:8080 cypherx\n```\n\nThe container binds internally to `0.0.0.0`; the host-side port mapping above keeps the web interface accessible only from the host machine. Persist MongoDB separately and keep the `.env` file private.\n\n## Development
 
 ```bash
 bun install
