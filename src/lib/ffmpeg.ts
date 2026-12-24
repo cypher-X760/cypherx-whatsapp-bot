@@ -4,7 +4,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-const TMP = join(tmpdir(), 'nezuko')
+const TMP = join(tmpdir(), 'cypherx')
 
 export const tempFile = async (ext: string) => {
 	await mkdir(TMP, { recursive: true })
