@@ -14,7 +14,7 @@
       <p class="eyebrow">LOCAL CONNECTION PANEL</p>
       <h1>Link your device</h1>
       <p class="intro">Enter your separate QR access token to request the current QR code or pairing status.</p>
-      <form action="/qr" method="get" target="_blank">
+      <form action="/qr" method="post" target="_blank">
         <label for="token">QR access token</label>
         <input id="token" type="password" name="token" autocomplete="off" required placeholder="Enter QR_TOKEN" />
         <button type="submit">Open linking code</button>
