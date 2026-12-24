@@ -33,7 +33,7 @@ The project is designed to run locally on your own computer. The code can also b
 - Optional status automation (disabled by default for new installations).
 - Optional private learning feed.
 - Bun-first TypeScript runtime, with a Node.js build path.
-- Local web status and QR endpoints.
+- Local web status and optional token-protected QR endpoint.
 
 The available commands are loaded from `src/commands/`. Use `.help` in WhatsApp to see the commands available in your current version.
 
@@ -66,7 +66,7 @@ Start the bot:
 bun start
 ```
 
-The first link QR is printed in the terminal. Open WhatsApp → **Linked devices** → **Link a device** and scan it. The local web endpoint is available at `http://127.0.0.1:8080/qr?session=<SESSION_ID>` while the bot is waiting to link.
+The first link QR is printed in the terminal. Open WhatsApp → **Linked devices** → **Link a device** and scan it. The web QR endpoint is disabled by default. To enable it, generate a separate token with `openssl rand -hex 32`, set `QR_TOKEN` in `.env`, and open `http://127.0.0.1:8080`. Enter that token in the local panel. Do not expose this endpoint to the public internet.
 
 To use an 8-digit pairing code instead, set `PAIRING_NUMBER` to the WhatsApp number being linked (digits only, with country code) before starting.
 
@@ -103,16 +103,19 @@ Copy `.env.example` to `.env`. Never commit real credentials.
 | `PAIRING_NUMBER` | No | Number to link using an 8-digit pairing code |
 | `PORT` | No | Local web server port; defaults to `8080` |
 | `HOST` | No | Web bind address; defaults to `127.0.0.1`. Only change deliberately. |
+| `QR_TOKEN` | No | Separate high-entropy token; enables web QR access when set |
 | `GOOGLE_API`, `GOOGLE_CX` | No | Google Custom Search credentials for the Google command |
 | `WEATHER_API` | No | WeatherAPI key for the weather command |
 | `LOG_LEVEL` | No | Baileys log verbosity; defaults to `silent` |
 | `ENABLE_EVAL` | No | Set to `true` only to explicitly enable unrestricted in-process JavaScript execution |
+| `ENABLE_BROADCAST` | No | Set to `true` only to explicitly enable all-groups messaging |
 
 ### Security notes
 
 - The web server binds to loopback (`127.0.0.1`) by default. Do not expose the QR endpoint to the public internet. Changing `HOST` to `0.0.0.0` makes it reachable on network interfaces; only do this behind a properly secured private network or reverse proxy.
-- `SESSION_ID` is a legacy session identifier and should not be treated as a strong secret. Keep the web endpoint local.
+- The web QR endpoint is disabled unless a separate `QR_TOKEN` is configured. This token is distinct from `SESSION_ID`; generate a long random value and keep it private.
 - The `.eval` command is disabled unless `ENABLE_EVAL=true`. Enabling it allows arbitrary JavaScript to execute inside the bot process with the bot's operating-system permissions and access to its environment, files and database. Leave it disabled.
+- The `.broadcast` command is disabled unless `ENABLE_BROADCAST=true`. When enabled, it sends to every group the bot belongs to. A five-second delay does not make bulk messaging safe or prevent account restrictions. Only use it for expected, consent-based messages.
 - Protect `.env`, MongoDB credentials and WhatsApp session data. Do not share logs or database backups without checking for personal data and credentials.
 - Run only one active bot instance per `SESSION_ID`. Multiple instances can replace each other's WhatsApp connection.
 
@@ -141,7 +144,23 @@ The bot stores WhatsApp authentication state and application data in MongoDB. Th
 - Use `bun run reset-session` only when you intend to unlink and relink the WhatsApp account.
 - Review the source code and configuration before running the bot on a machine or account you care about.
 
-## Docker (optional)\n\nBuild the image with `docker build -t cypherx .`. For a local-only deployment, publish the container port on host loopback:\n\n```bash\ndocker run --rm --env-file .env -p 127.0.0.1:8080:8080 cypherx\n```\n\nThe container binds internally to `0.0.0.0`; the host-side port mapping above keeps the web interface accessible only from the host machine. Persist MongoDB separately and keep the `.env` file private.\n\n## Development
+## Docker (optional)
+
+Build the image:
+
+```bash
+docker build -t cypherx .
+```
+
+For a local-only deployment, publish the container port on host loopback:
+
+```bash
+docker run --rm --env-file .env -p 127.0.0.1:8080:8080 cypherx
+```
+
+The container binds internally to `0.0.0.0`; the host-side port mapping above keeps the web interface accessible only from the host machine. Persist MongoDB separately and keep the `.env` file private.
+
+## Development
 
 ```bash
 bun install
