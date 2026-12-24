@@ -109,10 +109,7 @@ const handle = async (client: Client, m: Message, commands: CommandRegistry) => 
 	log(m, body, metadata?.subject ?? '')
 
 	if (!cmd) {
-		return void m.reply({
-			image: { url: INVALID_COMMAND_IMAGE },
-			caption: `*${prefix}${name}* is an ⛔ invalid command\nuse *${prefix}help* to see the help menu`
-		})
+		return void m.reply(`*${prefix}${name}* is an ⛔ invalid command\nuse *${prefix}help* to see the help menu`)
 	}
 
 	if (text.endsWith('--info')) {
