@@ -13,13 +13,13 @@
       <img class="brand" src="/cypherx-banner.png" alt="CYPhERX" />
       <p class="eyebrow">LOCAL CONNECTION PANEL</p>
       <h1>Link your device</h1>
-      <p class="intro">Enter the configured session identifier to request the current QR code or pairing status.</p>
+      <p class="intro">Enter your separate QR access token to request the current QR code or pairing status.</p>
       <form action="/qr" method="get" target="_blank">
-        <label for="session">Session identifier</label>
-        <input id="session" type="password" name="session" autocomplete="off" required placeholder="Enter SESSION_ID" />
+        <label for="token">QR access token</label>
+        <input id="token" type="password" name="token" autocomplete="off" required placeholder="Enter QR_TOKEN" />
         <button type="submit">Open linking code</button>
       </form>
-      <p class="notice">Keep this panel on your own machine. Do not share the session identifier or expose this endpoint to the public internet.</p>
+      <p class="notice">Web QR access is disabled unless QR_TOKEN is configured. Keep this panel on your own machine and never expose it to the public internet.</p>
       <footer>CYPhERX · SELF-HOSTED · OPERATOR CONTROLLED</footer>
     </main>
   </body>
