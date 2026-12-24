@@ -60,10 +60,12 @@ interface StartOptions {
 
 let reconnectAttempts = 0
 let current: Client | null = null
+let reconnectTimer: ReturnType<typeof setTimeout> | undefined
+let startInFlight: Promise<Client> | undefined
 
 export const getClient = () => current
 
-export const startSocket = async (options: StartOptions): Promise<Client> => {
+const createSocket = async (options: StartOptions): Promise<Client> => {
 	const { state, saveCreds, clearState, migrated } = await useMongoAuthState(config.sessionId, options.authCollection)
 	if (migrated) console.log(chalk.green('[auth] Imported your existing session from the old version, no need to re-link.'))
 
@@ -160,6 +162,8 @@ export const startSocket = async (options: StartOptions): Promise<Client> => {
 
 	let pairingRequested = false
 	client.ev.on('connection.update', async ({ connection, lastDisconnect, qr }) => {
+		// Ignore delayed events from a socket that has already been replaced.
+		if (current !== client) return
 		if (qr) {
 			connectionState.qr = qr
 			if (config.pairingNumber && !client.authState.creds.registered && !pairingRequested) {
@@ -189,8 +193,16 @@ export const startSocket = async (options: StartOptions): Promise<Client> => {
 		}
 
 		if (connection !== 'close') return
+		connectionState.qr = null
+		connectionState.pairingCode = null
 		const code = (lastDisconnect?.error as Boom | undefined)?.output?.statusCode
-		const restart = (delayMs: number) => setTimeout(() => startSocket(options).catch(err => console.error('[connection] Restart failed:', err)), delayMs)
+		const restart = (delayMs: number) => {
+			if (reconnectTimer) clearTimeout(reconnectTimer)
+			reconnectTimer = setTimeout(() => {
+				reconnectTimer = undefined
+				void startSocket(options).catch(err => console.error('[connection] Restart failed:', err))
+			}, delayMs)
+		}
 
 		switch (code) {
 			case DisconnectReason.restartRequired:
@@ -204,9 +216,11 @@ export const startSocket = async (options: StartOptions): Promise<Client> => {
 				restart(1_000)
 				break
 			case DisconnectReason.forbidden:
+				current = null
 				console.log(chalk.red('[connection] WhatsApp refused the connection (403). The number may be banned or restricted. Not reconnecting.'))
 				break
 			case DisconnectReason.connectionReplaced:
+				current = null
 				console.log(
 					chalk.red('[connection] Another instance logged in with this session (440). Stop the other instance, then restart this one. Not reconnecting.')
 				)
@@ -232,4 +246,17 @@ export const startSocket = async (options: StartOptions): Promise<Client> => {
 	})
 
 	return client
+}
+
+
+/** Ensure only one MongoDB auth load/socket creation is in flight at a time. */
+export const startSocket = async (options: StartOptions): Promise<Client> => {
+	if (startInFlight) return startInFlight
+	const pending = createSocket(options)
+	startInFlight = pending
+	try {
+		return await pending
+	} finally {
+		if (startInFlight === pending) startInFlight = undefined
+	}
 }
