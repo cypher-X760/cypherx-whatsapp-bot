@@ -28,7 +28,8 @@ export const fetchBuffer = async (url: string, init?: RequestInit, maxBytes = 10
 	const res = await request(url, init, 120_000)
 	const length = Number(res.headers.get('content-length') ?? 0)
 	if (length > maxBytes) throw new Error(`File is too large (${(length / 1024 / 1024).toFixed(1)} MB)`)
-	return Buffer.from(await res.arrayBuffer())
+	if (!res.body) return Buffer.alloc(0)
+	return streamToBuffer(res.body, maxBytes)
 }
 
 /** Read a web ReadableStream into a Buffer, failing once it passes `maxBytes`. */
@@ -36,15 +37,19 @@ export const streamToBuffer = async (stream: ReadableStream<Uint8Array>, maxByte
 	const chunks: Uint8Array[] = []
 	let size = 0
 	const reader = stream.getReader()
-	for (;;) {
-		const { done, value } = await reader.read()
-		if (done) break
-		size += value.byteLength
-		if (size > maxBytes) {
-			await reader.cancel()
-			throw new Error(`File is too large (over ${Math.round(maxBytes / 1024 / 1024)} MB)`)
+	try {
+		for (;;) {
+			const { done, value } = await reader.read()
+			if (done) break
+			size += value.byteLength
+			if (size > maxBytes) {
+				await reader.cancel()
+				throw new Error(`File is too large (over ${Math.round(maxBytes / 1024 / 1024)} MB)`)
+			}
+			chunks.push(value)
 		}
-		chunks.push(value)
+		return Buffer.concat(chunks)
+	} finally {
+		reader.releaseLock()
 	}
-	return Buffer.concat(chunks)
 }
