@@ -76,6 +76,9 @@ let startInFlight: Promise<Client> | undefined
 export const getClient = () => current
 
 const createSocket = async (options: StartOptions): Promise<Client> => {
+	connectionState.status = 'connecting'
+	connectionState.qr = null
+	connectionState.pairingCode = null
 	const { state, saveCreds, clearState, migrated } = await useMongoAuthState(config.sessionId, options.authCollection)
 	if (migrated) console.log(chalk.green('[auth] Imported your existing session from the old version, no need to re-link.'))
 
@@ -219,7 +222,7 @@ const createSocket = async (options: StartOptions): Promise<Client> => {
 			case DisconnectReason.restartRequired:
 				// Normal right after linking a device.
 				console.log('[connection] Restart required, reconnecting...')
-				restart(0)
+				restart(100)
 				break
 			case DisconnectReason.loggedOut:
 				console.log(chalk.red('[connection] Logged out from WhatsApp. Clearing the session; link the bot again.'))
