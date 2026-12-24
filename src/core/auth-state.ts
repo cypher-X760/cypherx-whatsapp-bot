@@ -96,6 +96,9 @@ export const useMongoAuthState = async (sessionId: string, collection?: AuthColl
 		}
 		await setKeys(data)
 		await writeCreds(creds)
+		// The v7 copy is now durable. Remove the old source so a later logout
+		// cannot accidentally import the same, now-invalid credentials again.
+		await LegacySession.deleteOne({ sessionId })
 		return creds
 	}
 
@@ -141,6 +144,9 @@ export const useMongoAuthState = async (sessionId: string, collection?: AuthColl
 		/** Delete everything stored for this session (used after a logout). */
 		clearState: async () => {
 			await col.deleteMany({ session: sessionId })
+			// Also remove any legacy copy; otherwise the next start could resurrect
+			// credentials that WhatsApp has explicitly logged out.
+			if (!collection) await LegacySession.deleteOne({ sessionId })
 		}
 	}
 }
