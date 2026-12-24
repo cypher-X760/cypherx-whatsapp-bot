@@ -42,3 +42,6 @@ jobs:
 
       - name: Run tests
         run: bun test
+
+      - name: Build Docker image
+        run: docker build --tag cypherx-ci .
