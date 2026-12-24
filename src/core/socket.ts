@@ -198,6 +198,10 @@ const createSocket = async (options: StartOptions): Promise<Client> => {
 		if (connection) connectionState.status = connection === 'open' ? 'open' : connection === 'close' ? 'close' : 'connecting'
 
 		if (connection === 'open') {
+			if (reconnectTimer) {
+				clearTimeout(reconnectTimer)
+				reconnectTimer = undefined
+			}
 			reconnectAttempts = 0
 			connectionState.qr = null
 			connectionState.pairingCode = null
