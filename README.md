@@ -144,6 +144,14 @@ The bot stores WhatsApp authentication state and application data in MongoDB. Th
 - Use `bun run reset-session` only when you intend to unlink and relink the WhatsApp account.
 - Review the source code and configuration before running the bot on a machine or account you care about.
 
+## Releases
+
+CYPhERX uses Semantic Versioning (`MAJOR.MINOR.PATCH`). Release versions are recorded in `package.json` and use matching Git tags in the form `vX.Y.Z`.
+
+Releases are reviewed and published manually; passing CI does not publish or deploy a release automatically. Docker is the primary deployment format.
+
+Before publishing, review the changes in `CHANGELOG.md` and complete the checklist in [RELEASING.md](RELEASING.md). Do not treat an untagged development build as a stable release.
+
 ## Docker (optional)
 
 Build the image:
