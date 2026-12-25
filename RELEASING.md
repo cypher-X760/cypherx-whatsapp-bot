@@ -24,7 +24,7 @@ Only publish after the owner has explicitly approved the release.
 
 1. Create a version tag in the form `vX.Y.Z` on the reviewed commit.
 2. Create a GitHub Release for that tag using the corresponding changelog entries.
-3. Publish the Docker image with the matching version tag.
+3. Publish the Docker image with the matching version tag once the image registry has been selected.
 4. Verify the GitHub Release and Docker image are available.
 
 Do not move or reuse a published version tag. If a release needs correction, publish a new version.
