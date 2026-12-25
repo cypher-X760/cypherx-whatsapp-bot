@@ -23,9 +23,18 @@ export const config = {
 	owners,
 	mongodb: env('MONGODB'),
 	prefix: env('PREFIX') ?? '.',
+	// Keep the legacy default to preserve existing MongoDB session lookup on upgrades.
 	sessionId: env('SESSION_ID') ?? 'NEZUKO',
 	port: int('PORT', 8080),
+	// Keep the web UI private by default; containers may explicitly bind their internal interface.
+	host: env('HOST') ?? '127.0.0.1',
 	logLevel: env('LOG_LEVEL') ?? 'silent',
+	// Arbitrary in-process JavaScript execution is disabled unless explicitly enabled.
+	evalEnabled: env('ENABLE_EVAL') === 'true',
+	// The QR web endpoint is disabled unless a separate high-entropy token is configured.
+	qrToken: env('QR_TOKEN'),
+	// Bulk group messaging is disabled unless the operator explicitly opts in.
+	broadcastEnabled: env('ENABLE_BROADCAST') === 'true',
 
 	/** If set, link with an 8-digit pairing code instead of a QR code. */
 	pairingNumber: env('PAIRING_NUMBER')?.replace(/[^0-9]/g, ''),

@@ -1,3 +1,4 @@
+import { timingSafeEqual } from 'node:crypto'
 import express from 'express'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -7,19 +8,25 @@ import { connectionState } from './core/socket.js'
 
 const publicDir = join(fileURLToPath(import.meta.url), '..', '..', 'public')
 
-/** Small web server: landing page, QR code at /qr?session=SESSION_ID, and /health for uptime checks. */
+/** Local landing page, optional token-protected QR endpoint, and health check. */
 export const startServer = () => {
 	const app = express()
+	app.use(express.urlencoded({ extended: false, limit: '1kb' }))
 	app.use('/', express.static(publicDir))
 
 	app.get('/health', (_req, res) => {
 		res.json({ status: connectionState.status })
 	})
 
-	app.get('/qr', async (req, res) => {
+	app.post('/qr', async (req, res) => {
+		res.setHeader('Cache-Control', 'no-store')
 		res.setHeader('Content-Type', 'text/plain')
-		if (!req.query.session) return void res.status(400).send('Provide the session id for authentication')
-		if (req.query.session !== config.sessionId) return void res.status(403).send('Invalid session')
+		if (!config.qrToken) return void res.status(503).send('Web QR access is disabled. Use the terminal QR or pairing code.')
+		const supplied = typeof req.body?.token === 'string' ? Buffer.from(req.body.token) : Buffer.alloc(0)
+		const expected = Buffer.from(config.qrToken)
+		if (supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) {
+			return void res.status(403).send('Invalid QR access token')
+		}
 		if (connectionState.status === 'open') return void res.status(409).send('Session already exists')
 		if (connectionState.pairingCode) return void res.send(`Pairing code: ${connectionState.pairingCode}`)
 		if (!connectionState.qr) return void res.status(503).send('QR code not ready yet, refresh in a few seconds')
@@ -27,6 +34,5 @@ export const startServer = () => {
 		res.send(await qrcode.toBuffer(connectionState.qr, { width: 360 }))
 	})
 
-app.listen(config.port, '127.0.0.1', () => console.log(`[server] Listening locally on port ${config.port}`))
-
+	app.listen(config.port, config.host, () => console.log(`[server] Listening on ${config.host}:${config.port}`))
 }

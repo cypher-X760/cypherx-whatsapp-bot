@@ -3,3 +3,10 @@ dist
 .env
 *.log
 json.sqlite
+.env.*
+!.env.example
+*.pem
+*.key
+coverage/
+*.sqlite
+*.sqlite3

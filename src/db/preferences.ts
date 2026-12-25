@@ -5,9 +5,10 @@ export interface StatusPreferences {
 	autoReact: boolean
 }
 
+// Automatic status actions are opt-in to reduce unsolicited activity and account risk.
 const defaults: StatusPreferences = {
-	autoView: true,
-	autoReact: true
+	autoView: false,
+	autoReact: false
 }
 
 let cache: StatusPreferences | undefined

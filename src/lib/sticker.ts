@@ -58,7 +58,7 @@ const videoToWebp = (input: Buffer, ext: string, shape: StickerShape, quality: n
 /** Write WhatsApp sticker metadata (pack name and author) into a WebP. */
 export const addStickerExif = async (sticker: Buffer, { pack = '', author = '', emojis = ['🤩', '🎉'] }: StickerOptions) => {
 	const json = {
-		'sticker-pack-id': `nezuko-${Date.now()}`,
+		'sticker-pack-id': `cypherx-${Date.now()}`,
 		'sticker-pack-name': pack,
 		'sticker-pack-publisher': author,
 		emojis

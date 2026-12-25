@@ -12,7 +12,6 @@ import { settings } from '../db/settings.js'
 import { errorMessage, userPart } from '../lib/utils.js'
 import type { Client, CommandContext, Message } from '../types.js'
 
-const INVALID_COMMAND_IMAGE = 'https://i.ibb.co/c33ZHCx/wallpaperflare-com-wallpaper.jpg'
 const INVITE_LINK = /(chat\.whatsapp\.com\/|api\.whatsapp\.com\/|wa\.me\/[^\s]*\?text)/i
 
 /** sender -> command name -> last use */
@@ -110,10 +109,7 @@ const handle = async (client: Client, m: Message, commands: CommandRegistry) => 
 	log(m, body, metadata?.subject ?? '')
 
 	if (!cmd) {
-		return void m.reply({
-			image: { url: INVALID_COMMAND_IMAGE },
-			caption: `*${prefix}${name}* is an ⛔ invalid command\nuse *${prefix}help* to see the help menu`
-		})
+		return void m.reply(`*${prefix}${name}* is an ⛔ invalid command\nuse *${prefix}help* to see the help menu`)
 	}
 
 	if (text.endsWith('--info')) {

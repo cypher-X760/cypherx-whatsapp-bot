@@ -44,8 +44,8 @@ export const connectDatabase = async (uri: string) => {
 /** Global preferences for live status features. */
 const botPreferenceSchema = new Schema({
 	_id: { type: String, required: true },
-	autoView: { type: Boolean, default: true },
-	autoReact: { type: Boolean, default: true }
+	autoView: { type: Boolean, default: false },
+	autoReact: { type: Boolean, default: false }
 })
 
 export const BotPreference = model('BotPreference', botPreferenceSchema)

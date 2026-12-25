@@ -62,7 +62,7 @@ test('Kiswahili lookup reports a missing Wiktionary entry as not found', async (
 	const originalFetch = globalThis.fetch
 	globalThis.fetch = async () => new Response('', { status: 404 })
 	try {
-		expect(await findSwahiliWord('missing-nezuko-test-entry')).toBeUndefined()
+		expect(await findSwahiliWord('missing-cypherx-test-entry')).toBeUndefined()
 	} finally {
 		globalThis.fetch = originalFetch
 	}

@@ -13,7 +13,7 @@ export default defineCommand({
 		if (!m.quoted || !/webp/.test(m.quoted.mimetype)) return m.reply('❌ Reply to a sticker')
 		const [pack, author] = text.split('|').map(s => s.trim())
 		const sticker = await addStickerExif(await m.quoted.download(), {
-			pack: pack || 'ETERNITY',
+			pack: pack || 'CYPhERX',
 			author: author || 'THE BEST IS YET TO BE'
 		})
 		await m.reply({ sticker })

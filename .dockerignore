@@ -4,3 +4,7 @@ dist
 .git
 tests
 *.log
+.env.*
+!.env.example
+*.pem
+*.key
